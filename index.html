@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Landing Page</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<script>
+  if (!localStorage.getItem("loggedInUser")) {
+    window.location.href = "login.html";
+  }
+</script>
+
+<header class="site-header">
+  <nav class="nav">
+    <div class="logo">MyApp</div>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#" onclick="logout()">Logout</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <h1>Welcome, <span id="username-display"></span>!</h1>
+    <p>You have successfully logged in. Explore our amazing features below!</p>
+    <a class="btn" href="#features">Get Started</a>
+  </div>
+</section>
+
+
+<section id="features" class="features">
+  <h2>Features</h2>
+  <div class="features-grid">
+    <div class="feature-card" onclick="showFeature('AI-Powered Suggestions', 'Our intelligent AI analyzes your preferences and provides personalized recommendations to save you time and improve your workflow.')">
+      <h3>AI-Powered Suggestions</h3>
+      <p>Get personalized tips to work smarter.</p>
+    </div>
+    <div class="feature-card" onclick="showFeature('Real-Time Collaboration', 'Work together with your team in real-time, with instant updates and synchronized changes for a seamless experience.')">
+      <h3>Real-Time Collaboration</h3>
+      <p>Work with your team instantly, from anywhere.</p>
+    </div>
+    <div class="feature-card" onclick="showFeature('Secure Cloud Storage', 'Your files are stored with bank-level encryption, ensuring that your data is safe, accessible, and backed up 24/7.')">
+      <h3>Secure Cloud Storage</h3>
+      <p>Store your data safely in the cloud.</p>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="about">
+  <h2>About Us</h2>
+  <p>Some details about your product, company, or mission.</p>
+</section>
+
+<footer class="site-footer" id="contact">
+  <p>© 2025 MyApp • All Rights Reserved</p>
+</footer>
+
+<!-- Modal -->
+<div id="featureModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeFeature()">&times;</span>
+    <h2 id="featureTitle"></h2>
+    <p id="featureDescription"></p>
+  </div>
+</div>
+
+<script>
+  document.getElementById("username-display").textContent = localStorage.getItem("loggedInUser");
+
+  function logout() {
+    localStorage.removeItem("loggedInUser");
+    window.location.href = "login.html";
+  }
+
+  function showFeature(title, description) {
+    document.getElementById("featureTitle").textContent = title;
+    document.getElementById("featureDescription").textContent = description;
+    document.getElementById("featureModal").style.display = "block";
+  }
+
+  function closeFeature() {
+    document.getElementById("featureModal").style.display = "none";
+  }
+
+  window.onclick = function(event) {
+    let modal = document.getElementById("featureModal");
+    if (event.target == modal) {
+      modal.style.display = "none";
+    }
+  }
+</script>
+
+</body>
+</html>
